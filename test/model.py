@@ -68,3 +68,36 @@ class Net(nn.Module):
                     self.temp(temperature),
                 ),
                      dim=1))
+
+# Neural Network
+class Net_2D(nn.Module):
+    def __init__(self):
+        super(Net_2D, self).__init__()
+        # 处理分子指纹
+        self.mole = nn.Sequential(
+            nn.Linear(41, 64),
+            Residual_std_gelu(64),
+        )
+        # 处理温度
+        self.temp = nn.Sequential(
+            nn.Linear(1, 64),
+            nn.GELU(),
+            nn.Linear(64, 64),
+            nn.GELU(),
+            nn.Linear(64, 64),
+            nn.GELU(),
+        )
+        # 压力计算
+        self.pressure = nn.Sequential(
+            Residual_1_3_gelu(128),
+            Residual_1_3_gelu(128),
+            nn.Linear(128, 1),
+        )
+    def forward(self, feature, temperature):
+        return self.pressure(
+            torch.cat(
+                (
+                    self.mole(feature),
+                    self.temp(temperature),
+                ),
+                     dim=1))

@@ -38,29 +38,35 @@ BiBTeX引用条目：
     ```
 3. 运行测试集上热力学一致性测试代码
     ```bash
-    python3 test/Thermodynamic_consistency_test.py
+    python3 test/Thermodynamic_consistency_test3D.py
     ```
 4. 运行测试集上指定物质的蒸气压曲线绘制代码
     ```bash
-    jupyter notebook test/draw.ipynb
+    jupyter notebook test/draw3D.ipynb
     ```
 
 ## 测试集性能指标对比
 | Usage             | $R^2$           | RMSE(Pa)          | MAE(Pa)         | AARD(\%)        | Source          |
 |---|---|---|---|---|---|
-| MFTCNN-VP         | **0.9965** | **2,704.58** | **867.08** | **2.0936** | |
-| MFTCNN-VP (prior) | 0.9304          | 1,1978.20         | 7,891.52        | 18.9577         | |
-| GRAPPA            | 0.9558          | 9,959.35          | 4,919.18        | 10.831          | [GRAPPA](https://github.com/marco-hoffmann/GRAPPA) |
-| mfp-sum Wagner EE | 0.9563          | 9,825.88          | 6,474.98        | 14.249          | [chemprop_VP](https://github.com/fatcat0322/chemprop_VP) |
+| MFTCNN-VP (3D)         | **0.9953** | 2,897 | 1,086 | **2.72** | |
+| MFTCNN-VP (2D)         | 0.9953 | **2,896** | **1,082** | 2.73 | |
+| MFTCNN-VP (3D, prior) | 0.9228          | 11,781         | 7,812        | 19.09         | |
+| MFTCNN-VP (2D, prior) | 0.9066          | 12,956         | 8,939        | 21.25         | |
+| GRAPPA            |0.9558 | 9,959 | 4,919 | 10.83          | [GRAPPA](https://github.com/marco-hoffmann/GRAPPA) |
+| mfp-sum Wagner EE | 0.9563 | 9,826 | 6,475 | 14.25          | [chemprop_VP](https://github.com/fatcat0322/chemprop_VP) |
 
 
 ## 文件说明
 *   `database`: 包含全部测试集的特征向量，以及测试集的温度标签。
-    *   `HC459_testset.csv`: 包含测试集的特征向量和临界点信息。
+    *   `HC459_testset.csv`: 包含测试集的特征向量和临界点信息，针对MFTCNN-VP (3D)模型。
+    *   `HC459_testset2D.csv`: 包含测试集的特征向量和临界点信息，针对MFTCNN-VP (2D)模型。
     *   `testset_exp.xlsx`: 包含测试集实验数据的全部温度标签。
-    *   `mean_std.xlsx`: Z-score标准化的均值和标准差。
+    *   `mean_std.xlsx`: Z-score标准化的均值和标准差，针对MFTCNN-VP (3D)模型。
+    *   `mean_std2D.xlsx`: Z-score标准化的均值和标准差，针对MFTCNN-VP (2D)模型。
 *   `model`: 包含训练好的模型参数文件。
 *   `test`: 包含测试代码和测试结果。
-    *   `draw.ipynb`: 测试代码，用于绘制测试集上指定物质的蒸气压曲线。
-    *   `Thermodynamic_consistency_test.py`: 对测试集进行热力学一致性测试的代码。
+    *   `draw3D.ipynb`: 测试代码，用于绘制测试集上指定物质的蒸气压曲线，针对MFTCNN-VP (3D)模型。
+    *   `draw2D.ipynb`: 测试代码，用于绘制测试集上指定物质的蒸气压曲线，针对MFTCNN-VP (2D)模型。
+    *   `Thermodynamic_consistency_test3D.py`: 对测试集进行热力学一致性测试的代码，针对MFTCNN-VP (3D)模型。
+    *   `Thermodynamic_consistency_test2D.py`: 对测试集进行热力学一致性测试的代码，针对MFTCNN-VP (2D)模型。
     *   `model.py`: 模型结构的代码。

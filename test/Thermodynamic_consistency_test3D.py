@@ -12,10 +12,6 @@ torch.set_num_threads(18)
 seed = 218105633
 torch.manual_seed(seed)
 np.random.seed(seed)
-# 训练的物质数量
-count_substance = 459
-# 每个物质的数据量
-count_data = 1000
 
 # # 测试的物质
 substance = [
@@ -39,7 +35,6 @@ substance = [
     'trans-4-decene',
     'trans-5-decene',
     'cis-perhydroindene',
-    'trans-perhydroindene',
     '1,3-di-tert-butylbenzene',
     '1,1,4,7-tetramethylindan',
     '1-methyl-2-butylacetylene',
