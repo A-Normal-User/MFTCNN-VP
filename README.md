@@ -47,17 +47,6 @@ We evaluate the performance of MFTCNN-VP on a test set containing 40 new hydroca
     jupyter notebook test/draw3D.ipynb
     ```
 
-## Comparison of Performance Metrics on the Test Set
-| Method             | $R^2$           | RMSE(Pa)          | MAE(Pa)         | AARD(\%)        | Source          |
-|---|---|---|---|---|---|
-| MFTCNN-VP (3D)         | **0.9953** | 2,897 | 1,086 | **2.72** | |
-| MFTCNN-VP (2D)         | 0.9953 | **2,896** | **1,082** | 2.73 | |
-| MFTCNN-VP (3D, prior) | 0.9228          | 11,781         | 7,812        | 19.09         | |
-| MFTCNN-VP (2D, prior) | 0.9066          | 12,956         | 8,939        | 21.25         | |
-| GRAPPA            |0.9558 | 9,959 | 4,919 | 10.83          | [GRAPPA](https://github.com/marco-hoffmann/GRAPPA) |
-| mfp-sum Wagner EE | 0.9563 | 9,826 | 6,475 | 14.25          | [chemprop_VP](https://github.com/fatcat0322/chemprop_VP) |
-
-
 ## File Description
 *   `database`: Contains the feature vectors of the complete test set and the temperature labels of the test set.
     *   `HC459_testset.csv`: Contains the feature vectors and critical-point information of the test set for the MFTCNN-VP (3D) model.
@@ -66,6 +55,7 @@ We evaluate the performance of MFTCNN-VP on a test set containing 40 new hydroca
     *   `mean_std.xlsx`: Contains the means and standard deviations used for Z-score normalization for the MFTCNN-VP (3D) model.
     *   `mean_std2D.xlsx`: Contains the means and standard deviations used for Z-score normalization for the MFTCNN-VP (2D) model.
 *   `model`: Contains the trained model parameter files.
+    *   `model_fold.zip`: Contains the parameter files for a total of 100 models from 10-fold cross-validation. For example, `model_fold0_1.pt` is the parameter file for the 2rd model of the 0th cross-validation fold, and so on.
 *   `test`: Contains the test code and test results.
     *   `draw3D.ipynb`: Test code for plotting the vapor pressure curve of a selected compound in the test set using the MFTCNN-VP (3D) model.
     *   `draw2D.ipynb`: Test code for plotting the vapor pressure curve of a selected compound in the test set using the MFTCNN-VP (2D) model.

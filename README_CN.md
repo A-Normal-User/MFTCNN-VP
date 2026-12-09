@@ -45,17 +45,6 @@ BiBTeX引用条目：
     jupyter notebook test/draw3D.ipynb
     ```
 
-## 测试集性能指标对比
-| Usage             | $R^2$           | RMSE(Pa)          | MAE(Pa)         | AARD(\%)        | Source          |
-|---|---|---|---|---|---|
-| MFTCNN-VP (3D)         | **0.9953** | 2,897 | 1,086 | **2.72** | |
-| MFTCNN-VP (2D)         | 0.9953 | **2,896** | **1,082** | 2.73 | |
-| MFTCNN-VP (3D, prior) | 0.9228          | 11,781         | 7,812        | 19.09         | |
-| MFTCNN-VP (2D, prior) | 0.9066          | 12,956         | 8,939        | 21.25         | |
-| GRAPPA            |0.9558 | 9,959 | 4,919 | 10.83          | [GRAPPA](https://github.com/marco-hoffmann/GRAPPA) |
-| mfp-sum Wagner EE | 0.9563 | 9,826 | 6,475 | 14.25          | [chemprop_VP](https://github.com/fatcat0322/chemprop_VP) |
-
-
 ## 文件说明
 *   `database`: 包含全部测试集的特征向量，以及测试集的温度标签。
     *   `HC459_testset.csv`: 包含测试集的特征向量和临界点信息，针对MFTCNN-VP (3D)模型。
@@ -64,6 +53,7 @@ BiBTeX引用条目：
     *   `mean_std.xlsx`: Z-score标准化的均值和标准差，针对MFTCNN-VP (3D)模型。
     *   `mean_std2D.xlsx`: Z-score标准化的均值和标准差，针对MFTCNN-VP (2D)模型。
 *   `model`: 包含训练好的模型参数文件。
+    *   `model_fold.zip`中包含了10折交叉验证的共计100个模型的参数文件，例如`model_fold0_1.pt`为第0折交叉验证的第2个模型的参数文件，以此类推。
 *   `test`: 包含测试代码和测试结果。
     *   `draw3D.ipynb`: 测试代码，用于绘制测试集上指定物质的蒸气压曲线，针对MFTCNN-VP (3D)模型。
     *   `draw2D.ipynb`: 测试代码，用于绘制测试集上指定物质的蒸气压曲线，针对MFTCNN-VP (2D)模型。
